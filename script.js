@@ -32,38 +32,41 @@ function revealOnScroll() {
 }
 
 window.addEventListener("scroll", revealOnScroll);
-
 revealOnScroll();
-
 
 /* =========================
    DARK MODE / LIGHT MODE
 ========================= */
-
 const themeToggle = document.getElementById("themeToggle");
 
-// Mengambil tema yang tersimpan
+// Cek tema tersimpan atau preferensi sistem perangkat
 const savedTheme = localStorage.getItem("portfolio-theme");
+const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
-// Mengatur tema awal
-if (savedTheme === "dark") {
-    document.body.classList.add("dark-mode");
-    themeToggle.textContent = "☀️";
-} else {
-    themeToggle.textContent = "🌙";
+function applyTheme(theme) {
+    if (theme === "dark") {
+        document.body.classList.add("dark-mode");
+        themeToggle.textContent = "☀️";
+    } else {
+        document.body.classList.remove("dark-mode");
+        themeToggle.textContent = "🌙";
+    }
 }
 
-// Fungsi mengganti tema
-themeToggle.addEventListener("click", function () {
-    document.body.classList.toggle("dark-mode");
+// Terapkan tema saat halaman pertama kali dibuka
+if (savedTheme) {
+    applyTheme(savedTheme);
+} else if (prefersDark) {
+    applyTheme("dark");
+} else {
+    applyTheme("light");
+}
 
+// Ubah tema saat tombol diklik
+themeToggle.addEventListener("click", () => {
     const isDark = document.body.classList.contains("dark-mode");
+    const newTheme = isDark ? "light" : "dark";
 
-    if (isDark) {
-        themeToggle.textContent = "☀️";
-        localStorage.setItem("portfolio-theme", "dark");
-    } else {
-        themeToggle.textContent = "🌙";
-        localStorage.setItem("portfolio-theme", "light");
-    }
+    applyTheme(newTheme);
+    localStorage.setItem("portfolio-theme", newTheme);
 });
