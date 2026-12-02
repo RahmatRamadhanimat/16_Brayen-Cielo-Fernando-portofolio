@@ -9,6 +9,7 @@
 body {
     background: #f8fbff;
     color: #172b4d;
+    transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 /* NAVBAR */
@@ -16,16 +17,17 @@ header {
     position: fixed;
     top: 0;
     width: 100%;
-    background: rgba(255,255,255,0.95);
+    background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(10px);
     z-index: 1000;
-    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.4s ease, box-shadow 0.4s ease;
 }
 
 .navbar {
     max-width: 1200px;
     margin: auto;
-    padding: 20px;
+    padding: 18px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -50,6 +52,7 @@ header {
     text-decoration: none;
     color: #172b4d;
     font-size: 14px;
+    font-weight: 500;
     transition: 0.3s;
 }
 
@@ -57,10 +60,37 @@ header {
     color: #1677ff;
 }
 
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
 .menu {
     display: none;
     font-size: 27px;
     cursor: pointer;
+}
+
+/* TOMBOL TEMA */
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #e2e8f0;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #172b4d;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.theme-toggle:hover {
+    transform: rotate(20deg) scale(1.08);
+    background: #f1f5f9;
 }
 
 /* HERO */
@@ -147,6 +177,7 @@ header {
     border-radius: 30px;
     padding: 12px;
     transform: rotate(3deg);
+    transition: background-color 0.4s ease;
 }
 
 .image-box {
@@ -208,7 +239,8 @@ header {
     background: white;
     padding: 30px;
     border-radius: 15px;
-    box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.4s ease, box-shadow 0.4s ease;
 }
 
 .about-info div {
@@ -218,55 +250,16 @@ header {
     gap: 5px;
 }
 
+.about-info div:last-child {
+    margin-bottom: 0;
+}
+
 .about-info strong {
     color: #1677ff;
 }
 
 .about-info span {
     color: #64748b;
-}
-
-/* SKILLS */
-.skills-container {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 25px;
-}
-
-.skill-card {
-    background: white;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 5px 25px rgba(0,0,0,0.04);
-    transition: 0.3s;
-}
-
-.skill-card:hover {
-    transform: translateY(-7px);
-}
-
-.skill-card h3 {
-    color: #1677ff;
-    margin-bottom: 10px;
-}
-
-.skill-card p {
-    color: #64748b;
-    margin-bottom: 20px;
-}
-
-.progress {
-    height: 8px;
-    background: #e5efff;
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-.progress span {
-    display: block;
-    height: 100%;
-    background: #1677ff;
-    border-radius: 20px;
 }
 
 /* PROJECTS */
@@ -280,13 +273,27 @@ header {
     background: white;
     padding: 35px;
     border-radius: 15px;
-    box-shadow: 0 5px 25px rgba(0,0,0,0.05);
-    transition: 0.3s;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, background-color 0.4s ease, box-shadow 0.4s ease;
 }
 
 .project-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 10px 30px rgba(22,119,255,0.12);
+    box-shadow: 0 10px 30px rgba(22, 119, 255, 0.12);
+}
+
+.project-img {
+    width: 100%;
+    height: 180px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.project-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .project-icon {
@@ -304,10 +311,16 @@ header {
     margin-bottom: 20px;
 }
 
-.project-card span {
+.project-card span,
+.project-link {
     color: #1677ff;
     font-size: 13px;
     font-weight: 600;
+    text-decoration: none;
+}
+
+.project-link:hover {
+    text-decoration: underline;
 }
 
 /* CERTIFICATES */
@@ -320,23 +333,38 @@ header {
 .certificate-card {
     background: white;
     text-align: center;
-    padding: 35px 20px;
+    padding: 25px 20px;
     border-radius: 15px;
-    box-shadow: 0 5px 25px rgba(0,0,0,0.05);
-    transition: 0.3s;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, background-color 0.4s ease, box-shadow 0.4s ease;
 }
 
 .certificate-card:hover {
     transform: translateY(-8px);
 }
 
-.certificate-icon {
-    font-size: 45px;
-    margin-bottom: 20px;
+.cert-img {
+    width: 100%;
+    height: 180px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 18px;
+}
+
+.cert-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.certificate-card h3 {
+    font-size: 18px;
 }
 
 .certificate-card p {
     color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
     margin-top: 10px;
 }
 
@@ -348,7 +376,8 @@ header {
     text-align: center;
     padding: 50px 30px;
     border-radius: 20px;
-    box-shadow: 0 5px 30px rgba(0,0,0,0.05);
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.4s ease, box-shadow 0.4s ease;
 }
 
 .contact-box h3 {
@@ -389,6 +418,7 @@ footer {
     text-align: center;
     padding: 25px;
     font-size: 14px;
+    transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 /* ANIMATION */
@@ -403,9 +433,74 @@ footer {
     transform: translateY(0);
 }
 
+/* =========================
+   DARK MODE (BERLAKU DI SEMUA LAYAR)
+========================= */
+body.dark-mode {
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+body.dark-mode header {
+    background: rgba(15, 23, 42, 0.92);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .logo,
+body.dark-mode .nav-links a,
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3 {
+    color: #f1f5f9;
+}
+
+body.dark-mode .nav-links a:hover {
+    color: #38bdf8;
+}
+
+body.dark-mode .description,
+body.dark-mode .about-text p,
+body.dark-mode .about-info span,
+body.dark-mode .project-card p,
+body.dark-mode .certificate-card p,
+body.dark-mode .contact-box p {
+    color: #94a3b8;
+}
+
+body.dark-mode .hero-image {
+    background: #1e293b;
+}
+
+body.dark-mode .project-card,
+body.dark-mode .certificate-card,
+body.dark-mode .contact-box,
+body.dark-mode .about-info {
+    background: #1e293b;
+    border: 1px solid #334155;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .theme-toggle {
+    background: #1e293b;
+    color: #f8fafc;
+    border-color: #475569;
+}
+
+body.dark-mode .theme-toggle:hover {
+    background: #334155;
+}
+
+body.dark-mode .menu {
+    color: #f1f5f9;
+}
+
+body.dark-mode footer {
+    background: #020617;
+    color: #94a3b8;
+}
+
 /* RESPONSIVE */
 @media (max-width: 768px) {
-
     .navbar {
         padding: 15px 20px;
     }
@@ -417,14 +512,19 @@ footer {
     .nav-links {
         display: none;
         position: absolute;
-        top: 70px;
+        top: 75px;
         right: 20px;
         background: white;
         flex-direction: column;
         padding: 25px;
         gap: 20px;
         border-radius: 12px;
-        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    body.dark-mode .nav-links {
+        background: #1e293b;
+        border: 1px solid #334155;
     }
 
     .nav-links.active {
@@ -455,15 +555,8 @@ footer {
         height: 300px;
     }
 
-    .about-content {
-        grid-template-columns: 1fr;
-    }
-
-    .skills-container,
-    .project-container {
-        grid-template-columns: 1fr;
-    }
-
+    .about-content,
+    .project-container,
     .certificate-container {
         grid-template-columns: 1fr;
     }
@@ -471,121 +564,4 @@ footer {
     .section-title h2 {
         font-size: 28px;
     }
-
-
-/* =========================
-   DARK MODE / LIGHT MODE
-========================= */
-
-body {
-    transition: background-color 0.4s ease,
-                color 0.4s ease;
-}
-
-/* Tombol tema */
-.theme-toggle {
-    width: 45px;
-    height: 45px;
-    border: 1px solid #ddd;
-    border-radius: 50%;
-    background: #ffffff;
-    color: #222;
-    font-size: 22px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: 0.3s;
-}
-
-.theme-toggle:hover {
-    transform: rotate(20deg) scale(1.08);
-    background: #f0f0f0;
-}
-
-/* Tema gelap */
-body.dark-mode {
-    background: #0f172a;
-    color: #e2e8f0;
-}
-
-/* Navbar */
-body.dark-mode header,
-body.dark-mode .navbar {
-    background: #111827;
-}
-
-/* Link navbar */
-body.dark-mode .nav-links a {
-    color: #e2e8f0;
-}
-
-/* Semua section */
-body.dark-mode .section,
-body.dark-mode .hero {
-    background: #0f172a;
-}
-
-/* Judul dan teks */
-body.dark-mode h1,
-body.dark-mode h2,
-body.dark-mode h3,
-body.dark-mode p,
-body.dark-mode strong {
-    color: #e2e8f0;
-}
-
-/* Kartu proyek dan sertifikat */
-body.dark-mode .project-card,
-body.dark-mode .certificate-card,
-body.dark-mode .contact-box,
-body.dark-mode .about-info {
-    background: #1e293b;
-    color: #e2e8f0;
-    border-color: #334155;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
-}
-
-/* Informasi About */
-body.dark-mode .about-info span {
-    color: #cbd5e1;
-}
-
-/* Tombol tema saat dark mode */
-body.dark-mode .theme-toggle {
-    background: #1e293b;
-    color: #ffffff;
-    border-color: #475569;
-}
-
-/* Footer */
-body.dark-mode footer {
-    background: #020617;
-    color: #cbd5e1;
-}
-
-/* Link dan tombol */
-body.dark-mode a {
-    transition: color 0.3s ease;
-}
-
-/* Menu mobile */
-body.dark-mode .menu {
-    color: #ffffff;
-}
-
-/* Animasi perubahan tema */
-body,
-header,
-.navbar,
-.project-card,
-.certificate-card,
-.contact-box,
-.about-info,
-footer {
-    transition: background-color 0.4s ease,
-                color 0.4s ease,
-                border-color 0.4s ease;
-}
-
 }
